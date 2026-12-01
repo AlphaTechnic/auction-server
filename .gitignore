@@ -1,0 +1,16 @@
+# CMake build directories (build, build-asan, build-tsan, ...)
+build*/
+cmake-build-*/
+CMakeUserPresets.json
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# clangd
+.cache/
+compile_commands.json
