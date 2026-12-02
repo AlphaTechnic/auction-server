@@ -122,11 +122,11 @@ auction-server/
   - Check: `git status`
 - [x] **0-2 Write README.md**: requirements, bot behavior tree, build and run instructions
 - [x] **0-3 docs/ROADMAP.md**: this file
-- [ ] **0-4 Create the GitHub remote**
+- [x] **0-4 Create the GitHub remote**
   - What: create the GitHub repository and push `main`. P0-1–P0-3 form the initial history and are committed to `main` directly; every task after this goes through a PR.
   - Settings: squash merging only, the PR title as the squash commit title, and automatic branch deletion after merge
   - Check: `git remote -v`; the repository settings allow squash merging only
-- [ ] **0-5 CMake skeleton**
+- [x] **0-5 CMake skeleton**
   - What: root `CMakeLists.txt` + `common` (static library) + hello-world `main` for `server`/`client`/`bot`. Binaries go to `build/bin`.
   - Learn: targets, `target_link_libraries`, PUBLIC/PRIVATE propagation
   - Check: each of the three binaries prints hello
