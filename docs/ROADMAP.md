@@ -130,7 +130,7 @@ auction-server/
   - What: root `CMakeLists.txt` + `common` (static library) + hello-world `main` for `server`/`client`/`bot`. Binaries go to `build/bin`.
   - Learn: targets, `target_link_libraries`, PUBLIC/PRIVATE propagation
   - Check: each of the three binaries prints hello
-- [ ] **0-6 Compiler options**
+- [x] **0-6 Compiler options**
   - What: C++20, `-Wall -Wextra -Wpedantic`, `ENABLE_ASAN`/`ENABLE_TSAN` options
   - Learn: what sanitizers catch
   - Check: ASan catches a deliberately planted buffer overflow (reverted, not committed)
