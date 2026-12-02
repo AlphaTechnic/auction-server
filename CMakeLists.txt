@@ -32,7 +32,7 @@ elseif(ENABLE_TSAN)
   add_link_options(-fsanitize=thread)
 endif()
 
-# Every executable (server, client, bot, and later the tests) lands in build/bin.
+# Every executable (server, client, bot, and the tests) lands in build/bin.
 # Set before add_subdirectory: targets copy this value when they are created.
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
@@ -41,3 +41,8 @@ add_subdirectory(common)
 add_subdirectory(server)
 add_subdirectory(client)
 add_subdirectory(bot)
+
+# enable_testing() belongs in this top-level file: ctest reads the test list
+# from the root of the build directory.
+enable_testing()
+add_subdirectory(tests)
