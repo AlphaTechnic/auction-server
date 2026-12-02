@@ -134,7 +134,7 @@ auction-server/
   - What: C++20, `-Wall -Wextra -Wpedantic`, `ENABLE_ASAN`/`ENABLE_TSAN` options
   - Learn: what sanitizers catch, and why leaks are checked with macOS `leaks` instead (Apple's ASan has no leak detection)
   - Check: ASan catches a deliberately planted buffer overflow (reverted, not committed)
-- [ ] **0-7 Hook up GoogleTest**
+- [x] **0-7 Hook up GoogleTest**
   - What: `FetchContent`, `tests/SanityTest.cpp`
   - Check: `ctest` reports 1 passed
 - [ ] **0-8 IDE setup** (no code change): open the project in CLion, set up run configurations, practice breakpoint debugging
