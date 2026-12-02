@@ -137,7 +137,7 @@ auction-server/
 - [x] **0-7 Hook up GoogleTest**
   - What: `FetchContent`, `tests/SanityTest.cpp`
   - Check: `ctest` reports 1 passed
-- [ ] **0-8 IDE setup** (no code change): open the project in CLion, set up run configurations, practice breakpoint debugging
+- [x] **0-8 IDE setup** (no code change): open the project in VS Code (CMake Tools, clangd, CodeLLDB), set up launch configurations, practice breakpoint debugging
 
 ### P1. POSIX Sockets Warm-up (blocking echo)
 - [ ] **1-1 Blocking echo server** (one client at a time)
