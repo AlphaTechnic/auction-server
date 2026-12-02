@@ -103,7 +103,7 @@ The project is built against the following requirements.
 ## 3. Build
 
 - Developed on macOS (Apple Silicon) with Apple clang (C++20) and CMake 3.24 or later.
-- CLion is the recommended IDE: open the folder that contains `CMakeLists.txt` as a project.
+- IDE: VS Code with the CMake Tools, clangd, and CodeLLDB extensions. CLion also works: open the folder that contains `CMakeLists.txt` as a project.
 - Every program (`server`, `client`, `bot`) depends on the `common` library.
 - Unit tests use GoogleTest, which is downloaded automatically the first time the build is configured (network required).
 
