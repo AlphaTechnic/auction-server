@@ -130,9 +130,9 @@ auction-server/
   - What: root `CMakeLists.txt` + `common` (static library) + hello-world `main` for `server`/`client`/`bot`. Binaries go to `build/bin`.
   - Learn: targets, `target_link_libraries`, PUBLIC/PRIVATE propagation
   - Check: each of the three binaries prints hello
-- [ ] **0-6 Compiler options**
+- [x] **0-6 Compiler options**
   - What: C++20, `-Wall -Wextra -Wpedantic`, `ENABLE_ASAN`/`ENABLE_TSAN` options
-  - Learn: what sanitizers catch
+  - Learn: what sanitizers catch, and why leaks are checked with macOS `leaks` instead (Apple's ASan has no leak detection)
   - Check: ASan catches a deliberately planted buffer overflow (reverted, not committed)
 - [ ] **0-7 Hook up GoogleTest**
   - What: `FetchContent`, `tests/SanityTest.cpp`
@@ -168,7 +168,7 @@ auction-server/
   - Check: behavior unchanged
 - [ ] **2-6 Introduce Session / SessionManager**
   - What: fd → `unique_ptr<Session>`; a single `Close()` cleanup path
-  - Check: no leaks in an ASan build after repeated connect/disconnect
+  - Check: after repeated connect/disconnect, the ASan build reports no errors and `leaks <pid>` on the normal build reports 0 leaks
 - [ ] **2-7 Graceful shutdown**
   - What: receive SIGINT through `EVFILT_SIGNAL`, stop the loop, and clean up every session
   - Check: Ctrl+C → "Server stopped", no ASan reports
@@ -334,7 +334,8 @@ auction-server/
   - Run the task's **Check** item.
   - `cmake --build build && ctest --test-dir build --output-on-failure` must pass.
 - **Networking tasks**
-  - Start the server from the ASan build (`build-asan`), connect and disconnect repeatedly, then stop it with Ctrl+C. There must be zero leak/error reports.
+  - Start the server from the ASan build (`build-asan`), connect and disconnect repeatedly, then stop it with Ctrl+C. There must be zero ASan reports.
+  - Apple's ASan cannot detect leaks, so repeat the same steps on the normal build and run `leaks <pid>` before stopping the server. It must report 0 leaks.
 - **M1 demo**: attach 3–5 `nc` clients at once and confirm the echo. Check `lsof` for fd leaks.
 - **M3 demo**, with three client terminals:
   1. A runs `/create Old camera 1000 40`
