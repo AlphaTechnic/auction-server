@@ -147,7 +147,7 @@ auction-server/
 - [x] **1-2 SO_REUSEADDR**
   - What: restart the server right away, reproduce "Address already in use", then fix it with the option
   - Learn: TIME_WAIT
-- [ ] **1-3 Blocking echo client** (client target): connect → send one line from stdin → print the reply
+- [x] **1-3 Blocking echo client** (client target): connect → send one line from stdin → print the reply
 - [ ] **1-4 Experiment** (no code change): start two clients; the second gets no reply. This shows why multiplexing is needed.
 
 ### P2. kqueue Event Loop (single thread)
