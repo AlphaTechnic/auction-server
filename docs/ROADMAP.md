@@ -144,7 +144,7 @@ auction-server/
   - What: socket → bind → listen → accept → recv/send loop
   - Learn: the POSIX socket API, file descriptors, `errno`
   - Check: `nc 127.0.0.1 9000`
-- [ ] **1-2 SO_REUSEADDR**
+- [x] **1-2 SO_REUSEADDR**
   - What: restart the server right away, reproduce "Address already in use", then fix it with the option
   - Learn: TIME_WAIT
 - [ ] **1-3 Blocking echo client** (client target): connect → send one line from stdin → print the reply

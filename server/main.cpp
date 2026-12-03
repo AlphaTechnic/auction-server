@@ -1,6 +1,7 @@
 #include <arpa/inet.h>  // htons, htonl, ntohs, inet_ntop
 #include <netinet/in.h> // sockaddr_in, INADDR_LOOPBACK, INET_ADDRSTRLEN
-#include <sys/socket.h> // socket, bind, listen, accept, recv, send, AF_INET, SOCK_STREAM, SOMAXCONN
+#include <sys/socket.h> // socket, setsockopt, bind, listen, accept, recv, send
+                        // AF_INET, SOCK_STREAM, SOL_SOCKET, SO_REUSEADDR, SOMAXCONN
 #include <unistd.h>     // close
 
 #include <cstdint> // uint16_t
@@ -47,6 +48,17 @@ int main()
     if (listenFd < 0)
     {
         std::perror("socket"); // Prints "socket: <reason>". The reason comes from errno.
+        return 1;
+    }
+
+    // After a restart, old connections can stay in TIME_WAIT for about 30 s.
+    // They still hold port 9000, so bind() fails with "Address already in use".
+    // SO_REUSEADDR lets bind() work anyway. Set it before bind().
+    int reuse = 1;
+    if (setsockopt(listenFd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse)) < 0)
+    {
+        std::perror("setsockopt");
+        close(listenFd);
         return 1;
     }
 
