@@ -140,7 +140,7 @@ auction-server/
 - [x] **0-8 IDE setup** (no code change): open the project in VS Code (CMake Tools, clangd, CodeLLDB), set up launch configurations, practice breakpoint debugging
 
 ### P1. POSIX Sockets Warm-up (blocking echo)
-- [ ] **1-1 Blocking echo server** (one client at a time)
+- [x] **1-1 Blocking echo server** (one client at a time)
   - What: socket → bind → listen → accept → recv/send loop
   - Learn: the POSIX socket API, file descriptors, `errno`
   - Check: `nc 127.0.0.1 9000`
